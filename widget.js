@@ -1,5 +1,5 @@
 (function () {
-  const API_URL = "https://onrender.com"; // Replace with your Render URL
+  const API_URL = "https://chembridge-bot.onrender.com";
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
