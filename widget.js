@@ -63,7 +63,7 @@
     const text = input.value.trim();
     if (!text) return;
 
-    msgs.innerHTML += `<div style="background:#1e293b;padding:10px 12px;border-radius:10px;border:1px solid #334155;max-width:90%;white-space:pre-wrap;">${formatReply(data.reply)}</div>`;
+    msgs.innerHTML += `<div style="align-self:flex-end;background:#10b981;color:#0f172a;font-weight:500;padding:8px 12px;border-radius:10px;max-width:85%;">${text}</div>`;
     input.value = "";
     const loadingId = "cb-load-" + Date.now();
     msgs.innerHTML += `<div id="${loadingId}" style="background:#1e293b;color:#94a3b8;padding:8px 12px;border-radius:10px;max-width:85%;font-style:italic;">Checking CAIE notes...</div>`;
@@ -77,8 +77,8 @@
       });
       const data = await res.json();
       document.getElementById(loadingId).remove();
-      msgs.innerHTML += `<div style="background:#1e293b;padding:10px 12px;border-radius:10px;border:1px solid #334155;max-width:90%;white-space:pre-wrap;">${data.reply}</div>`;
-    } catch (e) {
+          msgs.innerHTML += `<div style="background:#1e293b;padding:10px 12px;border-radius:10px;border:1px solid #334155;max-width:90%;white-space:pre-wrap;">${formatReply(data.reply)}</div>`;
+} catch (e) {
       document.getElementById(loadingId).innerText = "Connection error. Please try again.";
     }
     msgs.scrollTop = msgs.scrollHeight;
