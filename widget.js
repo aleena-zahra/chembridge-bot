@@ -1,5 +1,6 @@
 (function () {
-  const API_URL = "https://chembridge-bot.onrender.com" + "/chat"
+  const API_URL = "https://chembridge-bot.onrender.com/chat";
+
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
     <div id="cb-ai-btn" style="position:fixed;bottom:20px;left:20px;background:#0f172a;color:#fff;border:1px solid #10b981;padding:12px 18px;border-radius:9999px;cursor:pointer;font-family:system-ui,sans-serif;font-weight:600;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,0.25);z-index:9999;display:flex;align-items:center;gap:8px;">
