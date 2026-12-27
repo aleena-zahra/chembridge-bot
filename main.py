@@ -48,8 +48,10 @@ def serve_widget():
 @app.post("/chat")
 def chat(req: ChatRequest):
     query_vec = ai.models.embed_content(
-        model="text-embedding-004", contents=req.message
-    ).embeddings[0].values
+    model="gemini-embedding-001",
+    contents=req.message,
+    config=types.EmbedContentConfig(output_dimensionality=768)
+).embeddings[0].values
 
     query_filter = None
     if req.level != "ALL":
