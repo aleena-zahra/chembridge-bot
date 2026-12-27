@@ -15,7 +15,8 @@ app.add_middleware(
     allow_origins=[
         "https://chembridge.org",
         "https://chembridge.org",
-        "http://localhost:3000"  # Useful for local Next.js testing
+        "http://localhost:3000",
+        "null"
     ],
     allow_methods=["POST", "GET"],
     allow_headers=["*"],
