@@ -49,13 +49,13 @@
   btn.onclick = () => (box.style.display = box.style.display === "none" ? "flex" : "none");
   document.getElementById("cb-ai-close").onclick = () => (box.style.display = "none");
 
-    function formatReply(text) {
+      function formatReply(text) {
     let html = text
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
 
-    // Convert Markdown tables to clean HTML tables
+    // 1. Convert Markdown tables to clean HTML tables
     html = html.replace(
       /(^\|.+\|\r?\n\|[\s:|-]+\|\r?\n(?:\|.+\|\r?\n?)+)/gm,
       (table) => {
@@ -76,14 +76,20 @@
       }
     );
 
-    // Headings, horizontal rules, bold, italic
-    return html
+    // 2. Headings, horizontal rules, and bullet points FIRST (before italics!)
+    html = html
       .replace(/^### (.+)$/gm, '<div style="font-weight:700;font-size:14px;color:#10b981;margin:8px 0 4px;">$1</div>')
       .replace(/^## (.+)$/gm, '<div style="font-weight:700;font-size:15px;color:#10b981;margin:8px 0 4px;">$1</div>')
       .replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid #334155;margin:8px 0;">')
-      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-      .replace(/\*(.*?)\*/g, "<em>$1</em>");
+      .replace(/^[ \t]*[*-] (.+)$/gm, '<div style="padding-left:12px;text-indent:-8px;margin:2px 0;">• $1</div>');
+
+    // 3. Bold, italic (single-line only so it never spans bullets), and simple inline math ($M_r$)
+    return html
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(?<!\*)\*([^*\n]+?)\*(?!\*)/g, "<em>$1</em>")
+      .replace(/\$([^$]+)\$/g, "$1");
   }
+
 
 
   
