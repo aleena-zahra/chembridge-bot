@@ -49,14 +49,42 @@
   btn.onclick = () => (box.style.display = box.style.display === "none" ? "flex" : "none");
   document.getElementById("cb-ai-close").onclick = () => (box.style.display = "none");
 
-  function formatReply(text) {
-    return text
+    function formatReply(text) {
+    let html = text
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
+      .replace(/>/g, "&gt;");
+
+    // Convert Markdown tables to clean HTML tables
+    html = html.replace(
+      /(^\|.+\|\r?\n\|[\s:|-]+\|\r?\n(?:\|.+\|\r?\n?)+)/gm,
+      (table) => {
+        const rows = table.trim().split(/\r?\n/).filter((r) => !/^\|[\s:|-]+\|$/.test(r));
+        const renderRow = (row, tag) =>
+          "<tr>" +
+          row
+            .slice(1, -1)
+            .split("|")
+            .map(
+              (cell) =>
+                `<${tag} style="border:1px solid #475569;padding:5px 7px;text-align:left;vertical-align:top;">${cell.trim()}</${tag}>`
+            )
+            .join("") +
+          "</tr>";
+        const [header, ...body] = rows;
+        return `<div style="overflow-x:auto;margin:6px 0;"><table style="border-collapse:collapse;width:100%;font-size:12px;">${renderRow(header, "th")}${body.map((r) => renderRow(r, "td")).join("")}</table></div>`;
+      }
+    );
+
+    // Headings, horizontal rules, bold, italic
+    return html
+      .replace(/^### (.+)$/gm, '<div style="font-weight:700;font-size:14px;color:#10b981;margin:8px 0 4px;">$1</div>')
+      .replace(/^## (.+)$/gm, '<div style="font-weight:700;font-size:15px;color:#10b981;margin:8px 0 4px;">$1</div>')
+      .replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid #334155;margin:8px 0;">')
       .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
       .replace(/\*(.*?)\*/g, "<em>$1</em>");
   }
+
 
   
   async function send() {
