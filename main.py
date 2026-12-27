@@ -37,6 +37,23 @@ STRICT RULES:
 3. Exam precision: Always include exact CAIE mark-scheme keywords, reagents, conditions, colour changes, and state symbols (s, l, g, aq).
 4. Clarity: Break down calculations step-by-step so concepts are easy to see and understand."""
 
+from fastapi.responses import FileResponse, HTMLResponse
+
+@app.get("/", response_class=HTMLResponse)
+def home():
+    return """
+    <!DOCTYPE html>
+    <html>
+      <head><title>Chembridge AI Preview</title></head>
+      <body style="background:#f8fafc; font-family:system-ui,sans-serif; padding:40px;">
+        <h2>Chembridge AI Widget Preview</h2>
+        <p>The chatbot button should appear in the bottom-left corner.</p>
+        <script src="/widget.js"></script>
+      </body>
+    </html>
+    """
+
+
 class ChatRequest(BaseModel):
     message: str
     level: str = "ALL"  # "ALL", "IGCSE 0620", "O-Level 5070", or "AS/A2 Level 9701"
