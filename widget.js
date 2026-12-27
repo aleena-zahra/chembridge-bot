@@ -49,6 +49,16 @@
   btn.onclick = () => (box.style.display = box.style.display === "none" ? "flex" : "none");
   document.getElementById("cb-ai-close").onclick = () => (box.style.display = "none");
 
+  function formatReply(text) {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.*?)\*/g, "<em>$1</em>");
+  }
+
+  
   async function send() {
     const text = input.value.trim();
     if (!text) return;
