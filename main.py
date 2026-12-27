@@ -90,7 +90,7 @@ def chat(req: ChatRequest):
     )
 
     response = ai.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=f"Context:\n{context}\n\nStudent Question: {req.message}",
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
