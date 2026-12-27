@@ -13,8 +13,7 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://chembridge.org",
-        "https://chembridge.org",
+        "https://www.chembridge.org",
         "http://localhost:3000",
         "null"
     ],
