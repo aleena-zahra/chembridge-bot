@@ -12,14 +12,12 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://www.chembridge.org",
-        "http://localhost:3000",
-        "null"
-    ],
-    allow_methods=["POST", "GET"],
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 ai = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 qdrant = QdrantClient(
